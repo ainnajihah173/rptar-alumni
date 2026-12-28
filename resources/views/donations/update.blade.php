@@ -1,13 +1,14 @@
 @extends('layouts.staff-base')
 @section('content')
     <!-- Page Heading -->
+    @if (auth()->user()->role === 'user')
     <div class="mb-3">
         <a href="{{ route('donations.index') }}" class="text-decoration-none text-dark">
             <i class="fas fa-arrow-left"></i> Kembali ke Senarai Derma
         </a>
     </div>
 
-    @if (auth()->user()->role === 'user')
+    
         <div class="card shadow mb-4">
             <div class="card-header py-3 d-flex justify-content-between align-items-center">
                 <h6 class="m-0 font-weight-bold text-dark">Buat Derma</h6>

@@ -20,22 +20,22 @@
                 <div class="row justify-content-center align-items-center g-2">
                     <div class="col-lg-6">
                         <div class="form-group mb-3">
-                            <label for="example-readonly">Tajuk Berita<span class="text-danger">*</span></label>
-                            <input type="text" id="example-readonly" class="form-control" name="title" required
+                            <label for="title">Tajuk Berita<span class="text-danger">*</span></label>
+                            <input type="text" id="title" class="form-control" name="title" required
                                 placeholder="Tajuk Berita">
                         </div>
                     </div>
                     <div class="col-lg-6">
                         <div class="form-group mb-3">
-                            <label for="example-readonly">Slug Berita<span class="text-danger">*</span></label>
-                            <input type="text" id="example-readonly" class="form-control" name="slug" required
+                            <label for="slug">Slug Berita<span class="text-danger">*</span></label>
+                            <input type="text" id="slug" class="form-control" name="slug" required
                                 placeholder="cth: tajuk-berita">
                         </div>
                     </div>
                     <div class="col-lg-6">
                         <div class="form-group mb-3">
-                            <label for="example-readonly">Penulis Berita</label>
-                            <input type="text" class="form-control" placeholder="{{ $users->name }}" readonly>
+                            <label for="author">Penulis Berita</label>
+                            <input type="text" id="author" class="form-control" placeholder="{{ $users->name }}" readonly>
                         </div>
                     </div>
                     <div class="col-lg-6">
@@ -57,7 +57,7 @@
                     <div class="col-lg-6"></div>
                     <div class="col-lg-12">
                         <div class="form-group mb-3">
-                            <label for="example-readonly">Kandungan Berita<span class="text-danger">*</span></label>
+                            <label for="editor">Kandungan Berita<span class="text-danger">*</span></label>
                             <textarea class="form-control" id="editor" name="content" rows="6"></textarea>
                         </div>
                     </div>
@@ -72,6 +72,15 @@
         </div>
 
     </div>
-
-
 @endsection
+
+@push('scripts')
+    <script src="https://cdn.ckeditor.com/ckeditor5/35.0.1/classic/ckeditor.js"></script>
+    <script>
+        ClassicEditor
+            .create(document.querySelector('#editor'))
+            .catch(error => {
+                console.error(error);
+            });
+    </script>
+@endpush
