@@ -213,6 +213,7 @@ class DonationController extends Controller
     {
         // Fetch the donation by ID
         $donation = Donation::with('campaign')->findOrFail($id);
+        abort_if(auth()->user()->role === 'user' && $donation->user_id != auth()->id(), 403);
 
         // Generate the PDF
         $pdf = Pdf::loadView('donations.receipt', compact('donation'));

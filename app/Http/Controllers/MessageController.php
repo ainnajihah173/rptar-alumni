@@ -86,7 +86,7 @@ class MessageController extends Controller
         ]);
 
         // Find the original message
-        $originalMessage = Message::findOrFail($id);
+        $originalMessage = $this->findAccessible($id);
 
         // Check if a reply has already been sent
         if ($originalMessage->replies()->exists()) {
@@ -138,7 +138,7 @@ class MessageController extends Controller
     public function conversation($id)
     {
         // Find the original message
-        $originalMessage = Message::findOrFail($id);
+        $originalMessage = $this->findAccessible($id);
 
         // Fetch the full conversation (including the original message and all replies)
         $conversation = Message::where(function ($query) use ($originalMessage) {
@@ -181,13 +181,21 @@ class MessageController extends Controller
         return redirect()->route('message.index')->with('success', 'Selected messages deleted successfully!');
     }
 
+    private function findAccessible($id): Message
+    {
+        $message = Message::findOrFail($id);
+        abort_unless(in_array(auth()->id(), [$message->sender_id, $message->receiver_id]), 403);
+
+        return $message;
+    }
+
     /**
      * Remove a single message from storage.
      */
     public function destroy($id)
     {
         // Find the message to be deleted
-        $message = Message::findOrFail($id);
+        $message = $this->findAccessible($id);
 
         // Get the sender and receiver IDs from the message
         $senderId = $message->sender_id;
