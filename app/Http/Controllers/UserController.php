@@ -253,6 +253,25 @@ class UserController extends Controller
 
 
   /**
+   * Update the specified resource in storage.
+   */
+  public function update(Request $request, $id)
+  {
+    $user = User::findOrFail($id);
+
+    $user->update($request->validate([
+      'name' => 'required|string|max:255|unique:users,name,' . $user->id,
+      'email' => 'required|email|max:255|unique:users,email,' . $user->id,
+      'role' => 'required|in:admin,staff',
+    ], [
+      'name.unique' => 'Nama pengguna ini telah digunakan.',
+      'email.unique' => 'Emel ini telah didaftarkan.',
+    ]));
+
+    return redirect()->route('user.index')->with('success', 'Pengguna berjaya dikemaskini!');
+  }
+
+  /**
    * Remove the specified resource from storage.
    */
   public function destroy($id)
