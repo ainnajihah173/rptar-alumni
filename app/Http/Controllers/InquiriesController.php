@@ -110,7 +110,7 @@ class InquiriesController extends Controller
      */
     public function show($id)
     {
-        $inquiries = Inquiries::find($id);
+        $inquiries = $this->findAccessible($id);
         return view('inquiries.show', compact('inquiries'));
     }
 
@@ -119,7 +119,7 @@ class InquiriesController extends Controller
      */
     public function edit($id)
     {
-        $inquiries = Inquiries::find($id);
+        $inquiries = $this->findAccessible($id);
         $staff = User::where('role', 'staff')->get();
         return view('inquiries.update', compact('inquiries', 'staff'));
     }
@@ -129,7 +129,7 @@ class InquiriesController extends Controller
      */
     public function update(Request $request, $id)
     {
-        $inquiry = Inquiries::findOrFail($id);
+        $inquiry = $this->findAccessible($id);
 
         if (auth()->user()->role === 'user') {
             $request->validate([
@@ -177,12 +177,21 @@ class InquiriesController extends Controller
      */
     public function destroy($id)
     {
-        $inquiry = Inquiries::findOrFail($id);
+        $inquiry = $this->findAccessible($id);
         if ($inquiry->image_path) {
             Storage::delete('public/' . $inquiry->image_path);
         }
         Inquiries::destroy($id);
         return redirect()->route('inquiries.index')
             ->with('success', "Pertanyaan berjaya dihapuskan!");
+    }
+
+    private function findAccessible($id): Inquiries
+    {
+        $inquiry = Inquiries::findOrFail($id);
+        $user = auth()->user();
+        abort_unless($user->role === 'admin' || in_array($user->id, [$inquiry->user_id, $inquiry->assign_id]), 403);
+
+        return $inquiry;
     }
 }

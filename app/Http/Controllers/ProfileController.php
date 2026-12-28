@@ -39,6 +39,8 @@ class ProfileController extends Controller
      */
     public function edit($id)
     {
+        abort_unless((int) $id === auth()->id(), 403);
+
         $user = User::findOrFail($id);
         $profile = $user->profile; // Assuming a one-to-one relationship between User and Profile
 
@@ -47,6 +49,8 @@ class ProfileController extends Controller
 
     public function update(Request $request, $id)
     {
+        abort_unless((int) $id === auth()->id(), 403);
+
         $user = User::findOrFail($id);
 
         // Validate the request
@@ -93,6 +97,8 @@ class ProfileController extends Controller
     // Change the password
     public function changePassword(Request $request, $id)
     {
+        abort_unless((int) $id === auth()->id(), 403);
+
         $user = User::findOrFail($id);
     
         // Validate the request with custom error messages
