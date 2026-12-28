@@ -37,6 +37,11 @@
                                     <div class="text-center">
                                         <h1 class="h4 text-gray-900 mb-4">Selamat Kembali</h1>
                                     </div>
+                                    @if (session('status'))
+                                        <div class="alert alert-success">
+                                            Kata laluan berjaya dikemas kini. Sila log masuk.
+                                        </div>
+                                    @endif
                                     <!-- Paparkan ralat log masuk umum (contoh: maklumat salah) -->
                                     {{-- @if ($errors->any())
                                         <div class="alert alert-danger">

@@ -36,17 +36,16 @@
                                     </div>
                                     <div class="text-center">
                                         <h1 class="h4 text-gray-900 mb-4">Lupa Kata Laluan?</h1>
-                                        <p class="text-muted">Masukkan alamat emel dan kata laluan baru anda</p>
+                                        <p class="text-muted">Masukkan alamat emel anda dan kami akan menghantar pautan untuk menetapkan semula kata laluan</p>
                                     </div>
                                     <!-- Display Success Message -->
-                                    @if (session('success'))
+                                    @if (session('status'))
                                         <div class="alert alert-success">
-                                            {{ session('success') }}
+                                            Pautan tetapan semula kata laluan telah dihantar. Sila semak emel anda.
                                         </div>
                                     @endif
-                                    <form method="POST" action="{{ route('forgot-password') }}" class="user">
+                                    <form method="POST" action="{{ route('password.email') }}" class="user">
                                         @csrf
-                                        @method('PUT')
 
                                         <!-- Email Field -->
                                         <div class="form-group">
@@ -61,34 +60,8 @@
                                             @enderror
                                         </div>
 
-                                        <!-- Password Field -->
-                                        <div class="form-group">
-                                            <input type="password" class="form-control form-control-user @error('password') is-invalid @enderror"
-                                                id="exampleInputPassword" placeholder="Kata Laluan Baru" name="password"
-                                                required>
-                                            @error('password')
-                                                <span class="invalid-feedback ml-2" role="alert">
-                                                    <strong>{{ $message }}</strong>
-                                                </span>
-                                            @enderror
-                                        </div>
-
-                                        <!-- Confirm Password Field -->
-                                        <div class="form-group">
-                                            <input type="password" class="form-control form-control-user"
-                                                id="exampleInputPasswordConfirmation"
-                                                placeholder="Sahkan Kata Laluan Baru" name="password_confirmation"
-                                                required>
-                                            @error('password_confirmation')
-                                                <span class="invalid-feedback ml-2" role="alert">
-                                                    <strong>{{ $message }}</strong>
-                                                </span>
-                                            @enderror
-                                        </div>
-
                                         <!-- Submit Button -->
-                                        <button class="btn btn-danger btn-user btn-block" type="submit">Tetapkan Semula
-                                            Kata Laluan</button>
+                                        <button class="btn btn-danger btn-user btn-block" type="submit">Hantar Pautan</button>
                                     </form>
                                     <hr>
                                     <div class="text-center">

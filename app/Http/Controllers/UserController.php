@@ -12,7 +12,6 @@ use Illuminate\Support\Facades\Hash;
 use App\Models\Profile;
 use Illuminate\Http\Request;
 use Carbon\Carbon;
-use Illuminate\Validation\Rules\Password;
 
 class UserController extends Controller
 {
@@ -252,38 +251,6 @@ class UserController extends Controller
 
   }
 
-
-  public function forgotPassword(Request $request)
-  {
-    // Validate the request
-    $request->validate([
-      'email' => 'required|email|exists:users,email',
-      'password' => [
-        'required',
-        'confirmed',
-        Password::min(8) // Minimum length of 8 characters
-          ->letters() // Must contain at least one letter
-          ->mixedCase() // Must contain both uppercase and lowercase letters
-          ->numbers() // Must contain at least one number
-          ->symbols() // Must contain at least one special character
-      ]
-    ]);
-
-    // Find the user by email
-    $user = User::where('email', $request->email)->first();
-
-    if ($user) {
-      // Update the user's password
-      $user->password = Hash::make($request->password);
-      $user->save();
-
-      // Redirect with success message
-      return redirect()->back()->with('success', 'Kata laluan berjaya dikemas kini.');
-    }
-
-    // If user not found, redirect with error message
-    return redirect()->back()->with('error', 'Emel tidak dijumpai.');
-  }
 
   /**
    * Remove the specified resource from storage.

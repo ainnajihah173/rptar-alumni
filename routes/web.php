@@ -40,7 +40,6 @@ require __DIR__ . '/auth.php';
 
 //Portal
 Route::get('/', [UserController::class, 'portal'])->name('portal');
-Route::put('/store-new', [UserController::class, 'forgotPassword'])->name('forgot-password');
 
 Route::middleware('auth')->group(function () {
 
@@ -52,28 +51,32 @@ Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [UserController::class, 'dashboard'])->name('dashboard');
 
     //Manage Users for admin
-    Route::resource('user', UserController::class);
+    Route::resource('user', UserController::class)->middleware('role:admin');
 
     //Manage News
-    Route::resource('news', NewsController::class);
+    Route::resource('news', NewsController::class)
+        ->middlewareFor(['create', 'store', 'edit', 'update', 'destroy'], 'role:staff');
     // Route::get('/news/export', [NewsController::class, 'export'])->name('news.export');
     //Route::put('/news/{id}', [NewsController::class, 'update'])->name('news.update');
 
     //Manage Events
-    Route::resource('events', EventsController::class);
+    Route::resource('events', EventsController::class)
+        ->middlewareFor(['create', 'store', 'edit', 'update', 'destroy'], 'role:staff');
     //Route::put('/events/{id}', [EventsController::class, 'update'])->name('events.update');
-    Route::put('/events/{id}/approve', [EventsController::class, 'approve'])->name('events.approve');
-    Route::put('/events/{id}/reject', [EventsController::class, 'reject'])->name('events.reject');
+    Route::put('/events/{id}/approve', [EventsController::class, 'approve'])->middleware('role:admin')->name('events.approve');
+    Route::put('/events/{id}/reject', [EventsController::class, 'reject'])->middleware('role:admin')->name('events.reject');
     Route::post('/events/register/{id}', [EventsController::class, 'register'])->name('events.register');
-    Route::post('/events/add-organizer', [EventsController::class, 'addOrganizer'])->name('events.addOrganizer');
+    Route::post('/events/add-organizer', [EventsController::class, 'addOrganizer'])->middleware('role:staff')->name('events.addOrganizer');
 
     //Manage Inquiries
     Route::resource('inquiries', InquiriesController::class);
 
     //Manage Donations
-    Route::resource('donations', DonationController::class);
-    Route::put('/donation/{id}/approve', [DonationController::class, 'approve'])->name('donations.approve');
-    Route::put('/donation/{id}/reject', [DonationController::class, 'reject'])->name('donations.reject');
+    // Alumni donate through edit and store, so those stay open to every role.
+    Route::resource('donations', DonationController::class)
+        ->middlewareFor(['create', 'update', 'destroy'], 'role:staff');
+    Route::put('/donation/{id}/approve', [DonationController::class, 'approve'])->middleware('role:admin')->name('donations.approve');
+    Route::put('/donation/{id}/reject', [DonationController::class, 'reject'])->middleware('role:admin')->name('donations.reject');
     Route::get('/donations/{id}/receipt', [DonationController::class, 'generateReceipt'])->name('donations.receipt');
 
     //Manage Communications
