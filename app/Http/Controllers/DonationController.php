@@ -93,18 +93,23 @@ class DonationController extends Controller
 
             return redirect()->route('donations.index')->with('success', 'Kempen berjaya disimpan!');
         } else {
-            $campaign = Campaign::findOrFail($request->input('campaign_id'));
+            $request->validate([
+                'amount' => 'required|numeric|decimal:0,2|min:1|max:99999999.99', // max fits the database column
+            ], [
+                'amount.*' => 'Sila masukkan jumlah derma yang sah, sekurang-kurangnya RM1.',
+            ]);
+
+            $campaign = Campaign::where('status', 'active')->findOrFail($request->input('campaign_id'));
 
             Donation::create([
-                'campaign_id' => $request->input('campaign_id'),
+                'campaign_id' => $campaign->id,
                 'user_id' => auth()->user()->id, // Get the authenticated user's ID
                 'amount' => $request->input('amount'),
                 'payment_status' => 'successful', // Set payment status to 'approved'
             ]);
 
             // Update the campaign's current_amount
-            $campaign->current_amount += $request->input('amount');
-            $campaign->save();
+            $campaign->increment('current_amount', $request->input('amount'));
 
             return redirect()->route('donations.index')->with('success', 'Kami telah menerima sumbangan anda, terima kasih!');
         }
