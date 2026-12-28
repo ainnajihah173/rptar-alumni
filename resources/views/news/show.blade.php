@@ -36,8 +36,8 @@
                     </div>
 
                     <!-- News Content -->
-                    <div class="news-content text-justify">
-                        {!! nl2br(e($news->content)) !!}
+                    <div class="news-content ck-content text-justify">
+                        {!! $news->safeContent() !!}
                     </div>
                 </div> <!-- End Card Body -->
             </div> <!-- End Card -->
