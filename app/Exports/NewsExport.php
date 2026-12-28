@@ -3,12 +3,13 @@
 namespace App\Exports;
 
 use App\Models\News;
+use Illuminate\Support\Collection;
 use Maatwebsite\Excel\Concerns\FromCollection;
 use Maatwebsite\Excel\Concerns\WithHeadings;
 
 class NewsExport implements FromCollection, WithHeadings
 {
-    public function collection()
+    public function collection(): Collection
     {
         return News::with('users') // Eager load the 'users' relationship
             ->get()
