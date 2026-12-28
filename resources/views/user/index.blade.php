@@ -11,6 +11,15 @@
             ];
             $colors = ['primary', 'success', 'info', 'secondary'];
         @endphp
+        @if ($errors->any())
+            <div class="alert alert-danger">
+                <ul class="mb-0">
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
         <!-- Summary Section -->
         <div class="row mb-4">
             <div class="col-md-3">
@@ -307,6 +316,7 @@
                                             <!-- Modal Body -->
                                             <form method="POST" action="{{ route('user.update', $users->id) }}">
                                                 @csrf
+                                                @method('PUT')
                                                 <div class="modal-body px-5 py-2">
                                                     <div class="form-row">
                                                         <!-- User Name -->

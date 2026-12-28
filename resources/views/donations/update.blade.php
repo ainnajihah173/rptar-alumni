@@ -112,8 +112,12 @@
                         <div class="col-lg-6">
                             <div class="form-group mb-3">
                                 <label for="amount" class="form-label">Jumlah Derma (RM)</label>
-                                <input type="number" id="amount" class="form-control" name="amount" required
-                                    placeholder="Masukkan jumlah" min="1">
+                                <input type="number" id="amount" class="form-control @error('amount') is-invalid @enderror"
+                                    name="amount" required placeholder="Masukkan jumlah" min="1" step="0.01"
+                                    value="{{ old('amount') }}">
+                                @error('amount')
+                                    <span class="invalid-feedback" role="alert">{{ $message }}</span>
+                                @enderror
                             </div>
                         </div>
                         <div class="col-lg-6"></div>
