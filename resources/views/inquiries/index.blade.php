@@ -94,7 +94,7 @@
                                     <td>{{ $inquiry->user->profile->full_name }}</td>
                                 @endif
                                 <td>{{ $inquiry->title }}</td>
-                                <td>{!! Str::limit($inquiry->description, 20) !!}</td>
+                                <td>{{ Str::limit($inquiry->description, 20) }}</td>
                                 <td>
                                     @if ($inquiry->category === 'general')
                                         Pertanyaan Umum

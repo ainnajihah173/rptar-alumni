@@ -40,8 +40,8 @@
                             @foreach ($events as $events)
                                 <tr>
                                     <td>{{ $loop->iteration }}</td>
-                                    <td>{!! Str::limit($events->name, 15) !!}</td>
-                                    <td>{!! Str::limit($events->description, 30) !!}</td>
+                                    <td>{{ Str::limit($events->name, 15) }}</td>
+                                    <td>{{ Str::limit($events->description, 30) }}</td>
                                     <td>
                                         <div class="d-flex flex-column">
                                             <!-- Date Range -->
