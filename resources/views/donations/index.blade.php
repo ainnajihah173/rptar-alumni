@@ -31,7 +31,7 @@
                             @foreach ($campaigns as $campaign)
                                 <tr>
                                     <td>{{ $loop->iteration }}</td>
-                                    <td>{!! Str::limit($campaign->title, 20) !!}</td>
+                                    <td>{{ Str::limit($campaign->title, 20) }}</td>
                                     <td>RM {{ number_format($campaign->target_amount, 2) }}</td>
                                     <td>RM {{ number_format($campaign->current_amount, 2) }}</td>
                                     <td>{{ $campaign->createdBy->profile->full_name }}</td>
