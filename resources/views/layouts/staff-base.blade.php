@@ -478,26 +478,28 @@
         // }
         // });
 
-        const {
-            ClassicEditor,
-            Essentials,
-            Bold,
-            Italic,
-            Font,
-            Paragraph
-        } = CKEDITOR;
+        if (document.querySelector('#editor')) {
+            const {
+                ClassicEditor,
+                Essentials,
+                Bold,
+                Italic,
+                Font,
+                Paragraph
+            } = CKEDITOR;
 
-        ClassicEditor
-            .create(document.querySelector('#editor'), {
-                plugins: [Essentials, Bold, Italic, Font, Paragraph],
-                toolbar: [
-                    'undo', 'redo', '|', 'bold', 'italic', '|',
-                    'fontSize', 'fontFamily', 'fontColor', 'fontBackgroundColor'
-                ]
-            })
-            .catch(error => {
-                console.error('Error initializing CKEditor:', error);
-            });
+            ClassicEditor
+                .create(document.querySelector('#editor'), {
+                    plugins: [Essentials, Bold, Italic, Font, Paragraph],
+                    toolbar: [
+                        'undo', 'redo', '|', 'bold', 'italic', '|',
+                        'fontSize', 'fontFamily', 'fontColor', 'fontBackgroundColor'
+                    ]
+                })
+                .catch(error => {
+                    console.error('Error initializing CKEditor:', error);
+                });
+        }
     </script>
 
     <!-- JavaScript for Multi-Step Form -->

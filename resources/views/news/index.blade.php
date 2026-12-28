@@ -66,8 +66,8 @@
                             @foreach ($news as $news)
                                 <tr>
                                     <td>{{ $loop->iteration }}</td>
-                                    <td>{!! Str::limit($news->title, 20) !!}</td>
-                                    <td>{!! Str::limit($news->content, 50) !!}</td>
+                                    <td>{{ Str::limit($news->title, 20) }}</td>
+                                    <td>{{ $news->excerpt(50) }}</td>
                                     <td>{{ $news->users->profile->full_name }}</td>
                                     <td>{{ $news->published_date ? \Carbon\Carbon::parse($news->published_date)->format('d F Y') : 'N/A' }}
                                     </td>
@@ -165,7 +165,7 @@
                                 <h2 class="card-title fw-bold text-white mb-2">{{ $news->first()->title }}</h2>
                                 <p class="text-white-50 small mb-1">Oleh {{ $news->first()->users->profile->full_name }} |
                                     {{ \Carbon\Carbon::parse($news->first()->published_date)->format('d F Y') }}</p>
-                                <p class="card-text text-white-50">{!! nl2br(e($news->first()->content)) !!}</p>
+                                <p class="card-text text-white-50">{{ $news->first()->excerpt(150) }}</p>
                                 <a href="{{ route('news.show', $news->first()->id) }}"
                                     class="btn btn-danger btn-sm align-self-start">Baca
                                     Lagi...</a>
@@ -184,7 +184,7 @@
                                 <h5 class="card-title fw-bold mb-2">{{ $item->title }}</h5>
                                 <p class="text-muted small mb-1">Oleh {{ $item->users->profile->full_name }} |
                                     {{ $item->published_date ? \Carbon\Carbon::parse($item->published_date)->format('d F Y') : 'N/A' }}</p>
-                                <p class="card-text text-muted small">{!! Str::limit($item->content, 80) !!}</p>
+                                <p class="card-text text-muted small">{{ $item->excerpt(80) }}</p>
                                 <a href="{{ route('news.show', $item->id) }}" class="btn btn-danger btn-sm">Baca
                                     Lagi...</a>
                             </div>
@@ -211,11 +211,11 @@
                                                 <img src="{{ asset('storage/' . $item->image) }}" class="card-img-top"
                                                     alt="{{ $item->title }}" style="height: 200px; object-fit: cover;">
                                                 <div class="card-body">
-                                                    <h5 class="card-title fw-bold">{!! Str::limit($item->title, 30) !!}</h5>
+                                                    <h5 class="card-title fw-bold">{{ Str::limit($item->title, 30) }}</h5>
                                                     <p class="text-muted small mb-1">Oleh
                                                         {{ $item->users->profile->full_name }} |
                                                         {{ $item->published_date ? \Carbon\Carbon::parse($item->published_date)->format('d F Y') : 'N/A' }}</p>
-                                                    <p class="card-text text-muted">{!! Str::limit($item->content, 100) !!}</p>
+                                                    <p class="card-text text-muted">{{ $item->excerpt(100) }}</p>
                                                     <a href="{{ route('news.show', $item->id) }}"
                                                         class="btn btn-danger btn-sm">Baca Lagi...</a>
                                                 </div>
