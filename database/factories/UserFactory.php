@@ -2,6 +2,8 @@
 
 namespace Database\Factories;
 
+use App\Models\Profile;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
@@ -30,6 +32,17 @@ class UserFactory extends Factory
             'password' => static::$password ??= Hash::make('password'),
             'remember_token' => Str::random(10),
         ];
+    }
+
+    /**
+     * Every real user gets a profile when their account is created.
+     */
+    public function configure(): static
+    {
+        return $this->afterCreating(fn (User $user) => Profile::create([
+            'user_id' => $user->id,
+            'full_name' => $user->name,
+        ]));
     }
 
     /**
